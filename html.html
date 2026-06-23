@@ -1,0 +1,124 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary</title>
+<link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+  <div class="scene">
+
+    <div class="stars" id="stars"></div>
+
+    <!-- Envelope stage -->
+    <button class="envelope" id="envelope" aria-label="Open your surprise">
+      <span class="envelope-flap"></span>
+      <span class="envelope-body">
+        <span class="envelope-seal">&#10084;</span>
+      </span>
+      <span class="envelope-hint">tap to open</span>
+    </button>
+
+    <!-- Bouquet + card stage -->
+    <div class="bouquet-stage" id="bouquetStage" hidden>
+
+      <svg class="bouquet" id="bouquetSvg" viewBox="0 0 340 420" aria-hidden="true">
+        <!-- wrapping paper -->
+        <path class="wrap wrap-left" d="M170 230 L120 400 L170 410 L185 250 Z"/>
+        <path class="wrap wrap-right" d="M170 230 L220 400 L170 410 L155 250 Z"/>
+        <path class="wrap wrap-center" d="M140 230 L130 400 L210 400 L200 230 Z"/>
+
+        <!-- ribbon -->
+        <path class="ribbon" d="M128 248 Q170 268 212 248 L208 278 Q170 295 132 278 Z"/>
+        <ellipse class="ribbon-knot" cx="170" cy="262" rx="14" ry="9"/>
+        <path class="ribbon-tail" d="M150 280 L132 320 L150 314 Z"/>
+        <path class="ribbon-tail" d="M190 280 L208 320 L190 314 Z"/>
+
+        <!-- stems -->
+        <g class="stems">
+          <path d="M160 250 L150 130"/>
+          <path d="M170 250 L170 105"/>
+          <path d="M180 250 L192 122"/>
+          <path d="M148 255 L110 150"/>
+          <path d="M196 255 L228 150"/>
+        </g>
+
+        <!-- leaves -->
+        <g class="leaves">
+          <ellipse cx="135" cy="170" rx="13" ry="6" transform="rotate(-40 135 170)"/>
+          <ellipse cx="218" cy="172" rx="13" ry="6" transform="rotate(40 218 172)"/>
+          <ellipse cx="120" cy="200" rx="11" ry="5" transform="rotate(-55 120 200)"/>
+          <ellipse cx="232" cy="202" rx="11" ry="5" transform="rotate(55 232 202)"/>
+        </g>
+
+        <!-- filler blossoms -->
+        <g class="filler">
+          <circle cx="192" cy="108" r="4"/>
+          <circle cx="222" cy="138" r="4"/>
+          <circle cx="118" cy="138" r="3.5"/>
+          <circle cx="145" cy="95" r="3.5"/>
+        </g>
+
+        <!-- flower 1: rose (center) -->
+        <g class="flower flower-1" transform="translate(170,110)">
+          <circle class="petal-bg" r="26"/>
+          <path class="petal" d="M0 -22 C8 -20 13 -13 11 -5 C9 2 0 5 -4 0 C-9 -5 -7 -16 0 -22 Z"/>
+          <path class="petal" d="M19 -8 C23 -1 21 8 13 11 C7 13 1 6 4 0 C8 -6 14 -13 19 -8 Z"/>
+          <path class="petal" d="M12 17 C6 20 -3 18 -6 10 C-8 6 -1 1 5 3 C11 5 17 13 12 17 Z"/>
+          <path class="petal" d="M-16 11 C-22 7 -22 -2 -14 -7 C-10 -9 -5 -4 -7 2 C-8 8 -11 14 -16 11 Z"/>
+          <path class="petal" d="M-6 -1 C-1 -6 7 -6 9 -1 C12 4 8 10 2 10 C-4 10 -9 4 -6 -1 Z"/>
+        </g>
+
+        <!-- flower 2: anemone (left) -->
+        <g class="flower flower-2" transform="translate(115,150)">
+          <circle class="petal-bg" r="22"/>
+          <g class="petal-set">
+            <path class="petal-alt" d="M0 0 L0 -26 L7 -19 Z"/>
+            <path class="petal-alt" d="M0 0 L18 -18 L21 -9 Z"/>
+            <path class="petal-alt" d="M0 0 L26 0 L19 7 Z"/>
+            <path class="petal-alt" d="M0 0 L18 18 L9 21 Z"/>
+            <path class="petal-alt" d="M0 0 L0 26 L-7 19 Z"/>
+            <path class="petal-alt" d="M0 0 L-18 18 L-21 9 Z"/>
+            <path class="petal-alt" d="M0 0 L-26 0 L-19 -7 Z"/>
+            <path class="petal-alt" d="M0 0 L-18 -18 L-9 -21 Z"/>
+          </g>
+          <circle class="flower-center" r="7"/>
+        </g>
+
+        <!-- flower 3: rose (right) -->
+        <g class="flower flower-3" transform="translate(228,122)">
+          <circle class="petal-bg" r="22"/>
+          <path class="petal" d="M0 -18 C7 -16 11 -10 9 -4 C7 1 0 4 -3 0 C-7 -4 -6 -13 0 -18 Z"/>
+          <path class="petal" d="M16 -6 C19 -1 17 6 10 9 C6 10 1 5 3 0 C6 -5 12 -10 16 -6 Z"/>
+          <path class="petal" d="M9 14 C4 16 -3 14 -5 8 C-6 5 0 1 4 2 C9 4 13 11 9 14 Z"/>
+          <path class="petal" d="M-13 8 C-18 6 -18 -1 -12 -5 C-9 -7 -4 -3 -6 1 C-7 6 -9 11 -13 8 Z"/>
+        </g>
+
+        <!-- flower 4: small bloom (top) -->
+        <g class="flower flower-4" transform="translate(150,95)">
+          <circle class="petal-bg" r="16"/>
+          <circle class="petal-round" cx="0" cy="-9" r="7"/>
+          <circle class="petal-round" cx="8" cy="-3" r="7"/>
+          <circle class="petal-round" cx="5" cy="7" r="7"/>
+          <circle class="petal-round" cx="-5" cy="7" r="7"/>
+          <circle class="petal-round" cx="-8" cy="-3" r="7"/>
+          <circle class="flower-center" r="5"/>
+        </g>
+      </svg>
+
+      <div class="card" id="card">
+        <p class="card-eyebrow">happy monthsary</p>
+        <p class="card-message" id="cardMessage"></p>
+        <p class="card-signoff">— with all my love</p>
+      </div>
+
+      <button class="replay" id="replay">seal it again</button>
+    </div>
+
+  </div>
+
+<script src="js.js"></script>
+</body>
+</html>
